@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="112" height="112" alt="Oxide" src="https://raw.githubusercontent.com/getoxide/oxide/main/assets/brand/oxide/png/avatar/512x512.png" />
+  <img width="112" height="112" alt="Oxide" src="https://raw.githubusercontent.com/getoxide/oxide/main/assets/icons/oxide-app-icon.svg" />
 </p>
 
 <h1 align="center">Oxide</h1>
