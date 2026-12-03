@@ -5,12 +5,13 @@
 <h1 align="center">Oxide</h1>
 
 <p align="center">
-  <strong>Open-source tools for agentic engineering.</strong><br />
-  We build for the end of the agent loop: reviewing what coding agents wrote, proving what was actually checked, and merging with confidence.
+  <strong>A terminal app that knows your GitHub Projects.</strong><br />
+  Open as many clean terminals as you like, anywhere, and run whatever you want in them; a terminal in a Project's folder joins that Project.
 </p>
 
 <p align="center">
-  <img alt="Platforms: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" />
+  <img alt="Platforms: macOS (Apple Silicon), Windows and Linux (x64 and arm64)" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" />
+  <img alt="Built with Rust and GPUI" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20GPUI-orange.svg" />
 </p>
 
 <p align="center">
@@ -25,26 +26,27 @@
 
 ## What we build
 
-**[Oxide](https://github.com/getoxide/oxide)** is a free, open-source desktop app for reviewing and merging what your coding agents write. It drives **Claude Code**, **OpenAI Codex** and **Antigravity CLI** from one window, with Git, GitHub, a code editor and a terminal around the conversation.
+**[Oxide](https://github.com/getoxide/oxide)** is a free, open-source desktop terminal app that knows your GitHub Projects. Open as many clean terminals as you like and run whatever you want in them; when a terminal is in a Project's folder, it joins that Project with its GitHub Issues, pull requests and files at hand.
 
-It doesn't ship an agent of its own, and no code or prompt goes through a server of ours: the CLIs you already have installed and logged in do the work, and Oxide shows exactly what came back.
+Oxide does not know about agents. A terminal is a plain shell that Oxide does not interpret, so if you want an agent you type `claude`, `codex` or anything else in it, like any other command — with no Oxide launch flags, prompts, statuses or permissions.
 
-| Review before you merge | One window, every agent | Local by default |
+| Plain terminals, Project-aware | GitHub and Code at hand | Native and local by default |
 | :-- | :-- | :-- |
-| Per-Turn, Uncommitted and Branch diffs backed by Checkpoints. A Verification Dossier says which checks ran, what stayed unverified and which risk signals fired — separate facts, never a single score. | Native adapters for Claude Code, Codex and Antigravity CLI behind one Thread, Model, Effort and Permission mode. Slash commands, skills, attachments and usage limits included. | Threads, Transcripts and Checkpoints stay in a local SQLite database. No telemetry. Dictation runs fully on-device. Your code goes only to the Provider you chose. |
+| Terminals belong to the innermost known Project containing their folder and follow you as you `cd`. Command blocks group each command, its output and exit status, while keeping your shell session persistent. | Browse a Project's files, open them in the built-in Code workspace beside your terminal, and manage GitHub Issues and pull requests through `gh` without leaving the window. | Built in Rust with GPUI and `gpui-kit`. Local SQLite state, no telemetry and no server: your code stays on your machine and only talks to GitHub through your own `gh` login. |
 
 ## What's inside
 
-- **Diffs by Turn.** A Checkpoint at the start and end of every Turn shows exactly what that Turn changed, with line comments you can send back as one prompt or submit as a GitHub review.
-- **Blind review.** A second Provider reviews the diff and the issue, never the original conversation. Its findings become comments you keep or dismiss.
-- **Revert and Restore.** Remove one hunk or put a Thread's files back to how they were before any Turn. Both are undoable.
-- **Git and GitHub.** Branches, commit and push, pull requests with checks and inline threads, and Issues, through `git` and the GitHub CLI.
-- **A workspace, not a chat box.** Monaco with language servers for Rust, TypeScript/JavaScript, Python and C/C++, per-Project terminals, and an Attention Center for every Thread waiting on you.
-- **Rust and Tauri 2.** A native Core owns files and processes; the webview gets no filesystem or shell permission.
+- **Projects and plain terminals.** Run a server, an agent CLI and a test watcher side by side. Switching terminals keeps each one's scrollback, working directory and running process, and Session restore brings back your terminals, folders and open files across restarts.
+- **GitHub Issues and pull requests.** List, read and create Issues, and list, read, create, review, merge or auto-merge pull requests through the [GitHub CLI](https://cli.github.com).
+- **Files and Code workspace.** Browse a Project's folder from the sidebar and open files in a native GPUI editor beside the terminal, with tree-sitter syntax highlighting and on-demand language servers for Rust, TypeScript/JavaScript, Python and C/C++.
+- **Terminal-first shortcuts.** Customizable keyboard shortcuts with strict terminal priority, so bare `Ctrl+<letter>` and standard terminal control keys pass straight through to the PTY when a terminal has focus.
+- **Rust and GPUI.** A layered architecture (`oxide-platform`, `oxide-core`, `oxide-app`) with a GPU-accelerated `vt100` terminal grid, hardened process builders and OS-specific code isolated behind platform contracts.
 
 ## Get started
 
-Download the installer for **macOS (Apple Silicon)** or **Windows x64** from [Releases](https://github.com/getoxide/oxide/releases), or build from source. You need at least one Provider installed and logged in, plus `git`; the GitHub CLI is optional and enables the pull request and Issues features.
+Download the installer for **macOS (Apple Silicon)**, **Windows (x64 and arm64)** or **Linux (x64 and arm64, as AppImage, `.deb` or `.rpm`)** from [Releases](https://github.com/getoxide/oxide/releases), use the signed APT/DNF repositories on Linux, or build from source.
+
+`git` is required. The [GitHub CLI](https://cli.github.com) (`gh`) is optional and enables the Issues and pull request tools.
 
 > [!NOTE]
 > Oxide is pre-release software. Expect rough edges and breaking changes between versions.
@@ -58,5 +60,5 @@ Oxide is MIT-licensed. The [domain language](https://github.com/getoxide/oxide/b
 ---
 
 <p align="center">
-  <sub>Claude Code, Codex and Antigravity are trademarks of their respective owners. Oxide is an independent project, not affiliated with or endorsed by Anthropic, OpenAI or Google.</sub>
+  <sub>Claude Code, Codex and Antigravity are trademarks of their respective owners. Oxide is an independent project, not affiliated with or endorsed by Anthropic, OpenAI, Google or Oxide Computer Company.</sub>
 </p>
